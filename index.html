@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/watv/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="WATV - player de IPTV">
+
+  <!--
+    Uncomment the tag below to lay the app out underneath the parts of the
+    screen that the device obstructs, such as a display cutout, the rounded
+    corners of the screen, or a home indicator.
+
+    Without it, the browser keeps the app clear of them, and `SafeArea` and
+    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
+    screen, and it is up to the app to keep its own content out of the way,
+    which is what `SafeArea` is for.
+  -->
+  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="WATV">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>WATV</title>
+  <link rel="manifest" href="manifest.json">
+  <script>
+    // TV LG (webOS): lê o MAC da TV (ou o ID LG) para o código do aparelho.
+    window.watvDeviceId = function () {
+      return new Promise(function (resolve) {
+        if (typeof PalmServiceBridge === 'undefined') { resolve(null); return; }
+        var done = false;
+        function finish(v) { if (!done) { done = true; resolve(v); } }
+        setTimeout(function () { finish(null); }, 4000);
+        function call(uri, params, cb) {
+          try {
+            var b = new PalmServiceBridge();
+            b.onservicecallback = function (msg) {
+              try { cb(JSON.parse(msg)); } catch (e) { cb(null); }
+            };
+            b.call(uri, JSON.stringify(params || {}));
+          } catch (e) { cb(null); }
+        }
+        call('luna://com.webos.service.connectionmanager/getinfo', {}, function (r) {
+          var mac = r && ((r.wiredInfo && r.wiredInfo.macAddress) ||
+                          (r.wifiInfo && r.wifiInfo.macAddress));
+          if (mac) { finish('mac:' + mac); return; }
+          call('luna://com.webos.service.sm/deviceid/getIDs', { idType: ['LGUDID'] }, function (r2) {
+            var id = r2 && r2.idList && r2.idList[0] && r2.idList[0].idValue;
+            finish(id ? 'lgudid:' + id : null);
+          });
+        });
+      });
+    };
+  </script>
+</head>
+<body>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script>
+    // Controle remoto da TV LG (webOS) e outras TVs: a tecla Voltar (461)
+    // vira Esc, que o app entende como "voltar".
+    window.addEventListener('keydown', function (e) {
+      if (e.keyCode === 461 || e.key === 'GoBack' || e.key === 'BrowserBack') {
+        if (e.__waiptv) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        var esc = new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true });
+        esc.__waiptv = true;
+        (document.activeElement || document.body).dispatchEvent(esc);
+        setTimeout(function () {
+          var up = new KeyboardEvent('keyup', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true });
+          (document.activeElement || document.body).dispatchEvent(up);
+        }, 30);
+      }
+    }, true);
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
