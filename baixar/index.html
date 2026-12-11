@@ -1,26 +1,167 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Baixar o WATV</title><link rel="stylesheet" href="../style.css"><link rel="icon" href="../favicon.png"></head>
-<body><div class="wrap">
-<a class="logo" href="../baixar/"><b>WA</b><span>TV</span></a>
-<h1>Baixe o WATV</h1>
-<p class="muted">Player de IPTV com cara de streaming: canais ao vivo com guia, filmes, séries, continuar assistindo e perfis. Você usa a sua própria lista (M3U ou Xtream).</p>
-<div class="trial">7 dias grátis em qualquer aparelho. Depois, plano mensal ou anual pelo PIX, direto no app.</div>
-<div class="grid">
-  <div class="card"><h3>📱 Celular Android</h3><p>Android 5 ou mais novo. Permita "instalar apps desconhecidos" quando o celular pedir.</p>
-    <a class="btn" href="https://github.com/Wandson13/watv/releases/latest/download/watv-android.apk">Baixar APK</a>
-    <p style="margin-top:12px"><a href="https://github.com/Wandson13/watv/releases/latest/download/watv-android-antigo.apk">Celular antigo? Use esta versão</a></p></div>
-  <div class="card"><h3>📺 Android TV / TV Box</h3><p>Instale o app <b>Downloader</b> na TV, abra e digite o endereço:</p>
-    <p><span class="code">wandson13.github.io/watv/tv</span></p>
-    <a class="btn alt" href="https://github.com/Wandson13/watv/releases/latest/download/watv-android-antigo.apk">Baixar APK da TV</a></div>
-  <div class="card"><h3>💻 Windows</h3><p>Windows 10 ou 11. Baixe, descompacte numa pasta e abra o <b>wa_iptv.exe</b>.</p>
-    <a class="btn" href="https://github.com/Wandson13/watv/releases/latest/download/watv-windows.zip">Baixar para Windows</a></div>
-  <div class="card"><h3>📺 TV LG (webOS)</h3><p>Instalação feita pelo suporte. Fale com quem te vendeu o acesso.</p>
-    <a class="btn alt" href="https://github.com/Wandson13/watv/releases/latest/download/watv-lg.ipk">Arquivo .ipk</a></div>
-  <div class="card"><h3>🌐 Navegador</h3><p>Funciona com listas que usam https.</p>
-    <a class="btn alt" href="../">Abrir no navegador</a></div>
-</div>
-<h2>Como começar</h2>
-<ol><li>Instale e abra o WATV.</li><li>Toque em <b>Começar meu teste grátis</b>.</li><li>Entre com o acesso da sua lista (Xtream ou M3U). Na TV, use "Digitar pelo celular" e o QR code.</li><li>Quando o teste acabar, escolha Mensal ou Anual e pague pelo PIX. Libera na hora.</li></ol>
-<footer>O WATV é apenas um player e não fornece canais, filmes ou qualquer conteúdo. · <a href="../privacidade/">Termos e privacidade</a></footer>
-</div></body></html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baixar o WATV — seu IPTV com cara de streaming</title>
+<meta name="description" content="Baixe o WATV para Android, TV Box, Windows e TV LG. 7 dias grátis.">
+<meta property="og:title" content="WATV — seu IPTV com cara de streaming">
+<meta property="og:description" content="Canais ao vivo com guia, filmes, séries e downloads. 7 dias grátis.">
+<meta name="theme-color" content="#070B14">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="dl">
+<div class="bg"><div class="glow g1"></div><div class="glow g2"></div></div>
+
+<header class="top">
+  <a class="logo" href="../baixar/"><img src="../logo.svg" alt=""><b>WA</b><span>TV</span></a>
+  <nav><a href="#baixar">Baixar</a><a href="#recursos">Recursos</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="pill">✨ 7 dias grátis, sem cartão</span>
+    <h1>Sua lista de IPTV com <em>cara de streaming</em></h1>
+    <p class="lead">Canais ao vivo com guia de programação, filmes e séries organizados, continuar assistindo, perfis e downloads para ver sem internet. No celular, na TV e no computador.</p>
+    <div class="cta">
+      <a id="mainBtn" class="btn big" href="#baixar"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" /></svg><span>Baixar grátis</span></a>
+      <a class="btn ghost big" href="../">Abrir no navegador</a>
+    </div>
+    <p id="detected" class="small"></p>
+  </div>
+
+  <div class="mock" aria-hidden="true">
+    <div class="tv">
+      <div class="screen">
+        <div class="m-bar"><i class="m-logo"></i><span class="on">Início</span><span>Ao vivo</span><span>Filmes</span><span>Séries</span></div>
+        <div class="m-hero"><div class="m-tag">AO VIVO</div><div class="m-title"></div><div class="m-sub"></div><div class="m-btns"><i></i><i></i></div></div>
+        <div class="m-row-title"></div>
+        <div class="m-row"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i></div>
+        <div class="m-row-title"></div>
+        <div class="m-row posters"><i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="p4"></i><i class="p5"></i><i class="p6"></i></div>
+      </div>
+    </div>
+    <div class="phone">
+      <div class="p-screen">
+        <div class="p-hero"></div>
+        <div class="p-line"></div><div class="p-line s"></div>
+        <div class="p-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="baixar" class="section">
+  <h2>Escolha seu aparelho</h2>
+  <p class="sub">Os botões sempre baixam a versão mais nova.</p>
+  <div class="plats">
+    <article class="plat" data-os="android">
+      <div class="ico">📱</div>
+      <h3>Celular Android</h3>
+      <p>Android 5 ou mais novo. Se o celular pedir, permita “instalar apps desconhecidos”.</p>
+      <a class="btn" href="https://github.com/Wandson13/watv/releases/latest/download/watv-android.apk">Baixar APK</a>
+      <a class="alt-link" href="https://github.com/Wandson13/watv/releases/latest/download/watv-android-antigo.apk">Celular antigo? Use esta versão</a>
+    </article>
+    <article class="plat" data-os="tv">
+      <div class="ico">📺</div>
+      <h3>Android TV e TV Box</h3>
+      <p>Instale o app <b>Downloader</b> na TV, abra e digite:</p>
+      <div class="code-box" title="Endereço para o Downloader">wandson13.github.io/watv/tv</div>
+      <a class="btn soft" href="https://github.com/Wandson13/watv/releases/latest/download/watv-android-antigo.apk">Baixar APK da TV</a>
+    </article>
+    <article class="plat" data-os="windows">
+      <div class="ico">💻</div>
+      <h3>Windows</h3>
+      <p>Windows 10 ou 11. Descompacte numa pasta e abra o <b>wa_iptv.exe</b>.</p>
+      <a class="btn" href="https://github.com/Wandson13/watv/releases/latest/download/watv-windows.zip">Baixar para Windows</a>
+    </article>
+    <article class="plat" data-os="lg">
+      <div class="ico">🖥️</div>
+      <h3>TV LG (webOS)</h3>
+      <p>A instalação é feita pelo suporte. Fale com quem te vendeu o acesso.</p>
+      <a class="btn soft" href="https://github.com/Wandson13/watv/releases/latest/download/watv-lg.ipk">Arquivo .ipk</a>
+    </article>
+    <article class="plat" data-os="web">
+      <div class="ico">🌐</div>
+      <h3>Navegador</h3>
+      <p>Abre direto, sem instalar. Funciona com listas que usam https.</p>
+      <a class="btn soft" href="../">Abrir no navegador</a>
+    </article>
+  </div>
+</section>
+
+<section id="recursos" class="section">
+  <h2>Tudo o que você espera de um streaming</h2>
+  <div class="feats">
+    <div class="feat"><span>📡</span><h4>Ao vivo com guia</h4><p>Veja o que está passando agora e a seguir, e marque lembretes.</p></div>
+    <div class="feat"><span>🎬</span><h4>Filmes e séries</h4><p>Capas, carrosséis, Top 10 e categorias com nomes bonitos.</p></div>
+    <div class="feat"><span>⏯️</span><h4>Continuar assistindo</h4><p>Volta exatamente de onde você parou, em qualquer episódio.</p></div>
+    <div class="feat"><span>⬇️</span><h4>Baixe e veja offline</h4><p>Leve filmes e episódios na viagem, sem gastar internet.</p></div>
+    <div class="feat"><span>👨‍👩‍👧</span><h4>Perfis e controle dos pais</h4><p>Cada um com sua lista e categorias bloqueadas por PIN.</p></div>
+    <div class="feat"><span>🪟</span><h4>Multitela e PiP</h4><p>Vários canais ao mesmo tempo e janelinha flutuante no celular.</p></div>
+    <div class="feat"><span>📲</span><h4>Configura pelo celular</h4><p>Na TV, aponte a câmera para o QR code e digite tudo no celular.</p></div>
+    <div class="feat"><span>🔁</span><h4>Troca de aparelho fácil</h4><p>Passe listas, perfis e favoritos para outro aparelho com um código.</p></div>
+  </div>
+</section>
+
+<section id="planos" class="section">
+  <h2>Planos simples</h2>
+  <p class="sub">Comece com 7 dias grátis. Depois, pague pelo PIX direto no app e libera na hora.</p>
+  <div class="plans">
+    <div class="plan"><h4>Mensal</h4><div class="price"><small>R$</small>10<small>/mês</small></div><p>Para experimentar sem compromisso.</p></div>
+    <div class="plan best"><div class="badge">Mais econômico</div><h4>Anual</h4><div class="price"><small>R$</small>60<small>/ano</small></div><p>Sai por R$ 5 por mês. Metade do preço.</p></div>
+  </div>
+  <p class="note">O valor é pelo aplicativo (player). A lista de canais você contrata com o seu fornecedor.</p>
+</section>
+
+<section class="section">
+  <h2>Como começar</h2>
+  <ol class="steps">
+    <li><b>Instale e abra</b> o WATV no seu aparelho.</li>
+    <li>Toque em <b>Começar meu teste grátis</b>.</li>
+    <li><b>Entre com sua lista</b> (Xtream ou M3U). Na TV, use o QR code e digite pelo celular.</li>
+    <li>Quando o teste acabar, <b>escolha um plano e pague pelo PIX</b>.</li>
+  </ol>
+</section>
+
+<section id="duvidas" class="section">
+  <h2>Dúvidas frequentes</h2>
+  <details><summary>O WATV vem com canais?</summary><p>Não. O WATV é só o player. Você usa a lista que contratou com o seu fornecedor de IPTV.</p></details>
+  <details><summary>O celular diz que o app pode ser perigoso. E agora?</summary><p>Isso aparece com qualquer app instalado fora da Play Store. Toque em “Instalar mesmo assim” ou permita “instalar apps desconhecidos” para o navegador.</p></details>
+  <details><summary>Já tinha uma versão antiga e não atualiza.</summary><p>Desinstale a versão antiga uma vez e instale a nova. Depois disso, as próximas atualizações instalam por cima.</p></details>
+  <details><summary>Posso usar em mais de um aparelho?</summary><p>Sim. Cada aparelho tem seu próprio teste e plano. Para levar suas listas para outro, use Configurações › Passar para outro aparelho.</p></details>
+  <details><summary>Meus dados ficam com vocês?</summary><p>Não. Sua lista e senha ficam só no seu aparelho. Veja os <a href="../privacidade/">termos e a privacidade</a>.</p></details>
+</section>
+
+<footer class="foot">
+  <a class="logo sm" href="../baixar/"><img src="../logo.svg" alt=""><b>WA</b><span>TV</span></a>
+  <p>O WATV é apenas um player e não fornece canais, filmes ou qualquer conteúdo. · <a href="../privacidade/">Termos e privacidade</a></p>
+</footer>
+
+<script>
+(function(){
+  var ua = navigator.userAgent.toLowerCase(), os = null, label = '';
+  if (/web0s|webos|netcast/.test(ua)) { os = 'lg'; label = 'TV LG'; }
+  else if (/android/.test(ua) && /(tv|aft|bravia|mibox|smart-tv)/.test(ua)) { os = 'tv'; label = 'Android TV'; }
+  else if (/android/.test(ua)) { os = 'android'; label = 'Android'; }
+  else if (/windows/.test(ua)) { os = 'windows'; label = 'Windows'; }
+  else if (/iphone|ipad|mac os/.test(ua)) { os = 'web'; label = 'iPhone / Mac'; }
+  if (!os) return;
+  var card = document.querySelector('.plat[data-os="' + os + '"]');
+  if (!card) return;
+  card.classList.add('rec');
+  var b = document.createElement('div'); b.className = 'rec-badge'; b.textContent = 'Recomendado para você';
+  card.prepend(b);
+  card.parentNode.prepend(card);
+  var link = card.querySelector('.btn');
+  var main = document.getElementById('mainBtn');
+  if (link && os !== 'lg') { main.href = link.href; main.querySelector('span').textContent = 'Baixar para ' + label; }
+  document.getElementById('detected').textContent = 'Detectamos: ' + label + '. Outros aparelhos estão logo abaixo.';
+})();
+</script>
+</body>
+</html>
