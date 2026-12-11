@@ -47,6 +47,17 @@
     // TV LG (webOS): lê o MAC da TV (ou o ID LG) para o código do aparelho.
     window.watvDeviceId = function () {
       return new Promise(function (resolve) {
+        // TV Samsung (Tizen): MAC da rede ou o DUID da TV.
+        if (window.webapis) {
+          try {
+            var m = webapis.network && webapis.network.getMac && webapis.network.getMac();
+            if (m) { resolve('mac:' + m); return; }
+          } catch (e) {}
+          try {
+            var d = webapis.productinfo && webapis.productinfo.getDuid && webapis.productinfo.getDuid();
+            if (d) { resolve('duid:' + d); return; }
+          } catch (e) {}
+        }
         if (typeof PalmServiceBridge === 'undefined') { resolve(null); return; }
         var done = false;
         function finish(v) { if (!done) { done = true; resolve(v); } }
@@ -83,10 +94,17 @@
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
   <script>
-    // Controle remoto da TV LG (webOS) e outras TVs: a tecla Voltar (461)
-    // vira Esc, que o app entende como "voltar".
+    // Controle remoto da TV LG (webOS, 461), Samsung (Tizen, 10009) e outras:
+    // a tecla Voltar vira Esc, que o app entende como "voltar".
+    try {
+      if (window.tizen && tizen.tvinputdevice) {
+        ['MediaPlayPause', 'MediaPlay', 'MediaPause', 'MediaStop',
+         'MediaFastForward', 'MediaRewind', 'ChannelUp', 'ChannelDown']
+          .forEach(function (k) { try { tizen.tvinputdevice.registerKey(k); } catch (e) {} });
+      }
+    } catch (e) {}
     window.addEventListener('keydown', function (e) {
-      if (e.keyCode === 461 || e.key === 'GoBack' || e.key === 'BrowserBack') {
+      if (e.keyCode === 461 || e.keyCode === 10009 || e.key === 'GoBack' || e.key === 'BrowserBack' || e.key === 'XF86Back') {
         if (e.__waiptv) return;
         e.preventDefault();
         e.stopImmediatePropagation();
