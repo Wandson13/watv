@@ -4,6 +4,8 @@
 
 ### Sua lista de IPTV com cara de streaming
 
+Um produto da **WA Sistemas**
+
 Canais ao vivo com guia de programação, filmes e séries organizados, continuar assistindo,<br>
 perfis e downloads para ver sem internet. No celular, na TV e no computador.
 
@@ -115,7 +117,7 @@ Não. Sua lista e senha ficam só no seu aparelho. Veja os [termos e a privacida
 
 <div align="center">
 
-**[watvplay.com.br](https://watvplay.com.br)**
+**[watvplay.com.br](https://watvplay.com.br)** · © 2026 **WA Sistemas**
 
 <sub>O WATV é apenas um player e não fornece canais, filmes ou qualquer conteúdo.<br>
 Este repositório guarda o site e os arquivos de download; o código do app é privado.</sub>
